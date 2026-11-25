@@ -654,6 +654,12 @@ section#college {
   align-items: center;
   place-content: center; }
 
+.hero a {
+  color: black; }
+
+.hero a:hover {
+  color: #D8A145; }
+
 .custom-mp {
   margin: 0;
   padding: 0;
@@ -684,7 +690,7 @@ td {
   align-items: flex-start; }
 
 .category p {
-  color: #000; }
+  color: white; }
 
 section#rules.black .category .row .one-half.column p {
   color: #fff; }
@@ -835,16 +841,30 @@ section.judges p {
 h1.text-centered, h3.text-centered, h4.text-centered {
   text-align: center; }
 
+a {
+  color: white; }
+
 .no-p {
   padding: 0;
   margin: 0; }
 
+.pTop {
+  padding-top: 2em; }
+
+.go-gold {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center; }
+
 .text-go {
-  font-size: 5em;
+  font-size: 2em;
   font-weight: 300; }
 
 .text-gold {
-  font-size: 10em; }
+  font-size: 7em; }
 
 .row3 img {
   -webkit-columns: 1;
@@ -905,7 +925,8 @@ blockquote {
 
 .smtxt {
   font-size: .8em;
-  text-transform: uppercase; }
+  text-transform: uppercase;
+  color: white; }
 
 .smallText {
   font-size: .5em;
