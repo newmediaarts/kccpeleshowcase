@@ -227,7 +227,7 @@ body {
 /* CONTAINER */
 .container {
   margin: 0 auto;
-  max-width: 1400px;
+  width: 1600px;
   padding: 0 1em; }
 
 /* MEDIA QUERIES */
@@ -679,7 +679,7 @@ td {
   max-width: 35em; }
 
 .category {
-  max-width: 1400px;
+  max-width: 1600px;
   margin: 0 auto;
   font-size: 1em;
   padding: 6%;
@@ -968,3 +968,245 @@ ul {
 
 #judges a:hover, #category a:hover {
   color: var(--yellow); }
+#peles h2, #judges h2, #adpeople h2, #years h2, #date h2 {
+    font-family: var(--bs-font-sans-serif);
+    font-weight: 700;
+    font-style: normal;
+    color: var(--white);
+    font-size: clamp(2rem, 10vw, 2rem);
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    #peles h2, #judges h2, #adpeople h2, #years h2, #date h2 {
+        font-size: clamp(4rem, 10vw, 2rem);
+        text-transform: uppercase;
+    }
+}
+
+#judges img {
+  /* border: 3px dashed var(--green); */
+}
+
+#judges h4, #judges h5, #adpeople h4, #adpeople h5 {
+    font-family: var(--bs-body-font);
+    font-weight: 300;
+
+}
+
+#judges h4{
+    font-weight: 300;
+    font-style: normal;
+    color: var(--white);
+    padding-top: 0;
+}
+
+#judges h5, #adpeople h5{
+    text-transform: uppercase;
+}
+#judges h4,#adpeople h4{
+    font-size: 1.2em;
+}
+
+#judges h5, #adpeople h5{
+    font-size: .8em;
+    color: var(--white);
+}
+summary:after {
+  /* border-left: 8px solid transparent;
+  border-right: 8px solid transparent; */
+  border-bottom: 8px solid var(--yellow);
+  bottom: 0;
+  content: "";
+  display: inline-block;
+  height: 0;
+  margin: auto 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: none;
+  transition: 0.3s ease transform;
+  width: 0;
+}
+.accordian-checkbox:checked + summary:after {
+  transform: rotate(180deg);
+}
+
+.accordian-checkbox {
+  cursor: pointer;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  height: 100%;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.accordian-checkbox:checked ~ p {
+  opacity: 0;
+  margin: 0;
+  max-height: 0;
+  transform: translate(0, 50%);
+}
+
+summary h6 {
+      color: var(--yellow);
+}
+
+summary,
+.accordian-description {
+  padding-right: 40px;
+}
+
+summary {
+  color: var(--yellow);
+  margin: 0 0 8px;
+  position: relative;
+}
+
+.accordian-description {
+  margin: 0 0 8px;
+}
+pele-accordion {
+  interpolate-size: allow-keywords;
+}
+
+.pele-accordion details {
+    margin-top: 1em;
+    /* padding: 1em 0 .5em 0; */  overflow: clip;
+    border-top: 3px dashed var(--magenta);
+    border-bottom: 3px dashed var(--magenta);
+}
+
+.pele-accordion details+details {
+    border-top-width: 0px;
+}
+
+.pele-accordion details::details-content {
+  display: block;
+  block-size: 0;
+  transition-property: block-size, content-visibility;
+  transition-behavior: allow-discrete;
+  transition-timing-function: ease-out;
+
+  /*  SET THE DURATION FOR THE CLOSING ANIMATION  */
+  transition-duration: 0.2s;
+}
+
+.pele-accordion details[open]::details-content {
+  block-size: auto;
+
+  /*  SET THE DURATION FOR THE OPENING ANIMATION  */
+  transition-duration: 0.4s;
+}
+
+/* REMOVE TOP MARGIN OF THE CONTENT TO FIX THE JUMP */
+.pele-accordion details .details-content {
+  margin: 0;
+  padding: .5em 0;
+}
+
+.pele-accordion summary {
+    font-weight: bold;
+    display: flex;
+  /* justify-content: center;
+  place-content: flex-start; */
+    cursor: pointer;
+    margin: 0;
+    padding: .5em 3em .7em 0;
+    position: relative;
+}
+
+.pele-accordion summary:focus {
+    /* KEEP DEFAULT */
+}
+
+.pele-accordion details *:not(summary) {
+    margin-left: 1em;
+    margin-right: 1em;
+}
+
+.pele-accordion summary::-moz-list-bullet {
+    list-style-type: none;
+    display: block;
+}
+
+.pele-accordion summary::marker,
+.pele-accordion summary::-webkit-details-marker {
+    color: red;
+}
+
+.pele-accordion summary::before {
+
+    content: "+";
+    position: absolute;
+    right: 0;
+    font-size: 1.5em;
+    /* font-weight: 700; */
+    /* bottom: 0; */
+    line-height: 1;
+    text-align: center;
+    /* width: 1em; */
+
+    /* position: absolute;
+    right: 1.5em;
+    transition: all 0.2s ease-out;
+
+    Arrow Version
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    content: "";
+    width: 8px;
+    height: 8px;
+    top: 1.4em;
+    transform: rotate(45deg) translate(-4px, -4px); */
+
+    /* Plus Minus Version   */
+    /*   content: "+"; */
+}
+
+.pele-accordion details[open] summary {
+    background-color: rgba(0, 0, 0, 0.02);
+    /* border-bottom: 1px solid rgba(0, 0, 0, 0.1); */
+}
+
+.pele-accordion details[open] summary::before {
+    /* Arrow Version   */
+    transform: rotate(225deg);
+
+    /* Plus / Minus Version    */
+    /* content: "|"; */
+    /* transform: rotate(-90deg); */
+}
+
+/* OPTIONAL LINE IF NO CONTRASTING BG COLOR FOR SUMMARY */
+/* .pele-accordion details[open] summary::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    border-bottom: 1px solid rgba(0,0,0,.1  );
+} */
+
+.pele-accordion summary:hover,
+.pele-accordion summary:focus,
+.pele-accordion details[open] summary:focus {
+    /* KEEP DEFAULTS */
+}
+
+/* SUMMARY HOVER STATE */
+.pele-accordion summary:hover,
+.pele-accordion details[open] summary:hover {
+    /* background-color: rgba(0, 51, 153, 1); */
+    background-color: var(--nma-accordion-bgcolor);
+    color: white;
+}
+
+/* TEMP FIX FOR SELECTION COLOR */
+.pele-accordion details *::selection {
+    background-color: transparent;
+}
